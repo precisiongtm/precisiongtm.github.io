@@ -287,5 +287,28 @@ function submitContact() {
   }, 2000);
 }
 </script>
+<!-- YouEx.ai Chat Widget -->
+<script src="https://engage.youex.ai/embed/youex-widget.js?v=1.2.40"></script>
+<script>
+  YouExWidget.create({
+    agentId: "6b18d31b0128a7efce619e1f",
+    apiBaseUrl: "https://engage.youex.ai",
+    position: "bottom-right",
+    placement: "popup",
+    width: "780px",
+    height: "520px",
+    launcherStyle: "icon",
+    mountId: "",
+    chatBackgroundColor: "#ffffff",
+    chatAccentColor: "#e5e7eb",
+    promptTheme: "dark",
+    heroMaxHeight: "",
+    launcherText: "Ask me anything...",
+    launcherTextSizePx: 28,
+    promptTextColor: "",
+    chatPanelStyle: "borderless",
+    chatPanelHeader: "typography"
+  });
+</script>
 </body>
 </html>

@@ -147,6 +147,12 @@
     .faq-item { padding: 1.75rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; }
     .faq-q { font-family: var(--f-serif); font-size: 1.05rem; line-height: 1.4; }
     .faq-a { font-size: 0.93rem; color: var(--light-ink); line-height: 1.75; font-weight: 300; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-secondary { display: inline-block; color: var(--ink); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; padding: calc(0.85rem - 1px) 1.5rem; text-decoration: none; border: 1px solid var(--ink); border-radius: 2px; transition: background 0.2s, color 0.2s; }
+    .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+    #demo { scroll-margin-top: 60px; padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+    #demo .section-intro { margin-bottom: 1.5rem; }
+    .demo-video { display: block; width: 100%; max-width: max(560px, calc((100vh - 300px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; background: var(--paper); border: 1px solid var(--rule); }
     .closing .contact-form { align-items: flex-start; }
     a:focus-visible, .btn-primary:focus-visible { outline: 2px solid var(--accent-dk); outline-offset: 3px; }
     @media (max-width: 860px) {
@@ -185,7 +191,10 @@
       <h1 class="page-h1">Give your AI tools the product story your team actually approved.</h1>
       <p class="page-tagline">One brand-compliant narrative. Every update approved, every message checked.</p>
       <p class="page-sub">PMK-OS<span class="tm">™</span> is a product marketing operating system. It gives your team and your connected AI tools a single approved source for positioning, product claims and customer proof. Drafts get checked against it before they reach a reviewer. Sellers get sourced answers without pinging product marketing. New evidence goes into the story once a person approves it.</p>
-      <a class="btn-primary" href="https://zcal.co/macgupta/" target="_blank" rel="noopener" data-cta="hero">Book a walkthrough</a>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://zcal.co/macgupta/" target="_blank" rel="noopener" data-cta="hero">Book a walkthrough</a>
+        <a class="btn-secondary" href="#demo" data-cta="hero-demo">Watch the 48-second demo</a>
+      </div>
     </div>
     <div class="proof-sidebar">
       <div class="proof-block">
@@ -203,6 +212,18 @@
     </div>
   </div>
 </div>
+
+<section id="demo">
+  <div class="section-inner">
+    <div class="section-label">Demo</div>
+    <h2 class="section-h2">See how a draft gets checked and fixed.</h2>
+    <p class="section-intro">48 seconds, no sound. Paylark is a fictional demo company.</p>
+    <video class="demo-video" id="demo-video" controls muted playsinline preload="none" poster="pmk-demo-poster.png" width="1920" height="1080" aria-label="48-second PMK-OS demo, silent with on-screen text">
+      <source src="pmk-demo.mp4" type="video/mp4" />
+      <a href="pmk-demo.mp4">Download the demo video</a>
+    </video>
+  </div>
+</section>
 
 <section id="why">
   <div class="section-inner">
@@ -353,6 +374,12 @@ document.querySelectorAll('[data-cta]').forEach(function (el) {
       gtag('event', 'pmk_os_cta_click', { cta_location: el.getAttribute('data-cta'), link_url: el.href });
     }
   });
+});
+
+// The demo button scrolls to the video and starts it.
+document.querySelector('[data-cta="hero-demo"]').addEventListener('click', function () {
+  var p = document.getElementById('demo-video').play();
+  if (p) p.catch(function () {});
 });
 </script>
 

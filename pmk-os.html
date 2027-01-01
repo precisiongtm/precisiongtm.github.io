@@ -152,7 +152,13 @@
     .btn-secondary:hover { background: var(--ink); color: var(--paper); }
     #demo { scroll-margin-top: 60px; padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
     #demo .section-intro { margin-bottom: 1.5rem; }
-    .demo-video { display: block; width: 100%; max-width: max(560px, calc((100vh - 300px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; background: var(--paper); border: 1px solid var(--rule); }
+    .demo-video { display: block; width: 100%; max-width: max(560px, calc((100vh - 380px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; background: var(--paper); border: 1px solid var(--rule); }
+    .demo-cta { margin-top: 1.25rem; }
+    #walkthrough { scroll-margin-top: 60px; }
+    .contact-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--light-ink); width: 100%; }
+    .closing .contact-form, .closing .contact-row { width: 100%; }
+    .contact-success a, .contact-error a { color: var(--ink); }
+    .contact-error { display: none; font-size: 0.87rem; color: #b42318; padding: 10px 0; }
     .closing .contact-form { align-items: flex-start; }
     a:focus-visible, .btn-primary:focus-visible { outline: 2px solid var(--accent-dk); outline-offset: 3px; }
     @media (max-width: 860px) {
@@ -192,7 +198,7 @@
       <p class="page-tagline">One brand-compliant narrative. Every update approved, every message checked.</p>
       <p class="page-sub">PMK-OS<span class="tm">™</span> is a product marketing operating system. It gives your team and your connected AI tools a single approved source for positioning, product claims and customer proof. Drafts get checked against it before they reach a reviewer. Sellers get sourced answers without pinging product marketing. New evidence goes into the story once a person approves it.</p>
       <div class="hero-ctas">
-        <a class="btn-primary" href="https://zcal.co/macgupta/" target="_blank" rel="noopener" data-cta="hero">Book a walkthrough</a>
+        <a class="btn-primary" href="#walkthrough" data-cta="hero">Request a walkthrough</a>
         <a class="btn-secondary" href="#demo" data-cta="hero-demo">Watch the 48-second demo</a>
       </div>
     </div>
@@ -216,12 +222,13 @@
 <section id="demo">
   <div class="section-inner">
     <div class="section-label">Demo</div>
-    <h2 class="section-h2">See how a draft gets checked and fixed.</h2>
+    <h2 class="section-h2">See how your messaging stays consistent and current.</h2>
     <p class="section-intro">48 seconds, no sound. Paylark is a fictional demo company.</p>
     <video class="demo-video" id="demo-video" controls muted playsinline preload="none" poster="pmk-demo-poster.png" width="1920" height="1080" aria-label="48-second PMK-OS demo, silent with on-screen text">
       <source src="pmk-demo.mp4" type="video/mp4" />
       <a href="pmk-demo.mp4">Download the demo video</a>
     </video>
+    <div class="demo-cta"><a class="btn-primary" href="#walkthrough" data-cta="demo">Request a walkthrough</a></div>
   </div>
 </section>
 
@@ -351,13 +358,25 @@
 
 </main>
 
-<div class="contact-section closing">
+<div class="contact-section closing" id="walkthrough">
   <div class="contact-label">PMK-OS by Precision GTM</div>
   <h2 class="contact-heading">See it on your own positioning.</h2>
-  <p class="contact-sub">Bring your positioning documents and a real draft from your field. The walkthrough runs both through PMK-OS.</p>
-  <div class="contact-form">
-    <a class="btn-primary" href="https://zcal.co/macgupta/" target="_blank" rel="noopener" data-cta="closing">Book a walkthrough</a>
-  </div>
+  <p class="contact-sub">Tell us a little about your team and we will follow up within one business day. For the walkthrough, bring your positioning documents and a real draft from your field. We run both through PMK-OS.</p>
+  <form class="contact-form" id="walkthrough-form" method="POST" target="walkthrough-frame" action="https://script.google.com/macros/s/AKfycbz0Sqczu3exzwFhB8XYPXrE3KoHAUxpt0n-QuokfWO-xEJ-XpODfPuVX1uFB2gxPqLMAQ/exec">
+    <input type="hidden" name="source" value="pmk-os" />
+    <input type="hidden" name="page" value="pmk-os" />
+    <div class="contact-row">
+      <label class="contact-field">Name<input class="contact-input" name="name" type="text" autocomplete="name" required /></label>
+      <label class="contact-field">Company<input class="contact-input" name="company" type="text" autocomplete="organization" required /></label>
+    </div>
+    <label class="contact-field">Work email<input class="contact-input" name="email" type="email" autocomplete="email" required /></label>
+    <label class="contact-field">What would you like help with? (optional)<textarea class="contact-textarea" name="message"></textarea></label>
+    <button class="contact-submit" id="walkthrough-submit" type="submit">Request a walkthrough</button>
+    <div class="contact-error" id="walkthrough-error" role="alert">That did not go through. Please email <a href="mailto:mac@precisiongotomarket.com?subject=PMK-OS%20walkthrough">mac@precisiongotomarket.com</a>.</div>
+    <p class="contact-privacy">Your information is never sold or shared.</p>
+  </form>
+  <div class="contact-form"><div class="contact-success" id="walkthrough-success" role="status">Thanks, we will follow up within one business day. Want to pick a time now? <a href="https://zcal.co/macgupta/" target="_blank" rel="noopener" data-cta="after-form">Choose one here</a>.</div></div>
+  <iframe name="walkthrough-frame" id="walkthrough-frame" title="Form submission" hidden></iframe>
 </div>
 
 <footer>
@@ -375,6 +394,33 @@ document.querySelectorAll('[data-cta]').forEach(function (el) {
     }
   });
 });
+
+// The form posts into a hidden frame, so the visitor stays on this page.
+(function () {
+  var form = document.getElementById('walkthrough-form');
+  var btn = document.getElementById('walkthrough-submit');
+  var error = document.getElementById('walkthrough-error');
+  var timer = null;
+  form.addEventListener('submit', function () {
+    error.style.display = 'none';
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    timer = setTimeout(function () {
+      timer = null;
+      btn.textContent = 'Request a walkthrough';
+      btn.disabled = false;
+      error.style.display = 'block';
+    }, 20000);
+  });
+  document.getElementById('walkthrough-frame').addEventListener('load', function () {
+    if (!timer) return;
+    clearTimeout(timer);
+    timer = null;
+    form.style.display = 'none';
+    document.getElementById('walkthrough-success').style.display = 'block';
+    if (typeof gtag === 'function') gtag('event', 'generate_lead', { form: 'pmk-os-walkthrough' });
+  });
+})();
 
 // The demo button scrolls to the video and starts it.
 document.querySelector('[data-cta="hero-demo"]').addEventListener('click', function () {

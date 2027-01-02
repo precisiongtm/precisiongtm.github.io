@@ -894,6 +894,42 @@
       .insights-grid { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
+
+    /* ── PHONE MENU ── */
+    .nav-toggle { display: none; }
+    @media (max-width: 1080px) {
+      .footer-links { flex-wrap: wrap; row-gap: 0.75rem; }
+      .nav-logo-text { white-space: nowrap; }
+      .nav-toggle {
+        display: flex; align-items: center; gap: 0.5rem;
+        min-height: 44px; padding: 0 0 0 1rem;
+        background: none; border: 0; cursor: pointer;
+        font-family: var(--f-sans); font-size: 0.78rem; font-weight: 500;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+      }
+      .nav-toggle svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+      .nav-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+      .nav-links {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        height: auto; max-height: calc(100vh - 130px); overflow-y: auto;
+        padding: 0.5rem var(--gap) 1.5rem;
+        background: var(--paper); border-bottom: 1px solid var(--rule);
+      }
+      .nav-open .nav-links { display: flex; }
+      .nav-links > li, .nav-dropdown { display: block; height: auto; }
+      .nav-links > li { border-bottom: 1px solid var(--rule); }
+      .nav-links > li:last-child { border-bottom: 0; padding-top: 1.25rem; }
+      .nav-links > li > a { display: block; padding: 0.85rem 0; }
+      .nav-links > li > .nav-cta { text-align: center; padding: 0.85rem 1rem !important; }
+      .nav-dropdown-toggle { padding: 0.85rem 0 0.25rem; color: var(--ink); cursor: default; }
+      .nav-dropdown-toggle svg { display: none; }
+      .nav-dropdown-menu { display: block; position: static; padding: 0 0 0.5rem; }
+      .nav-dropdown-menu::before { display: none; }
+      .nav-dropdown-menu-inner { border: 0; min-width: 0; }
+      .nav-dropdown-menu a { padding: 0.7rem 0 0.7rem 1rem; border-bottom: 0; }
+    }
   </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDXWNGS6FL"></script>
@@ -918,7 +954,11 @@
       <a class="nav-logo" href="#">
         <div class="nav-logo-text">PRECISION <span>GTM</span></div>
       </a>
-      <ul class="nav-links">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
         <li><a href="#work">Work</a></li>
         <li><a href="#cases">Cases</a></li>
         <li><a href="#insights">Insights</a></li>
@@ -1481,5 +1521,18 @@
     </div>
   </footer>
 
+<script>
+(function () {
+  var nav = document.querySelector('nav'), btn = nav.querySelector('.nav-toggle'), label = btn.querySelector('span');
+  function set(open) {
+    nav.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', open);
+    label.textContent = open ? 'Close' : 'Menu';
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('nav-open')); });
+  nav.querySelector('.nav-links').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('nav-open')) { set(false); btn.focus(); } });
+})();
+</script>
 </body>
 </html>
